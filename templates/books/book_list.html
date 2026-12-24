@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+    <h2>Kitoblarim</h2>
+    <a href="{% url 'book_create' %}" class="btn btn-primary">+ Yangi kitob</a>
+</div>
+
+{% for book in books %}
+<div class="card">
+    <h3><a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a></h3>
+    <p>Muallif: {{ book.author }} | Yil: {{ book.published_year }}</p>
+    <small>{% if book.is_read %}✅ O'qilgan{% else %}⏳ O'qilmagan{% endif %}</small>
+</div>
+{% empty %}
+<div class="card">
+    <p>Hozircha kitoblar yo'q. Yangi kitob qo'shing!</p>
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Tizimga kirish{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Tizimga kirish</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Kirish</button>
+    </form>
+    <p style="margin-top: 1rem;">
+        Hisobingiz yo'qmi? <a href="{% url 'register' %}">Ro'yxatdan o'ting</a>
+    </p>
+</div>
+{% endblock %}

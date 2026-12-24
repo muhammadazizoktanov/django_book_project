@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Diqqat!</h2>
+    <p>"<b>{{ book.title }}</b>" kitobini rostdan ham o'chirmoqchimisiz?</p>
+    <form method="post" style="margin-top:1rem;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Ha, o'chirish</button>
+        <a href="{% url 'book_detail' book.pk %}" class="btn">Bekor qilish</a>
+    </form>
+</div>
+{% endblock %}

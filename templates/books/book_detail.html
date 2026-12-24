@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>{{ book.title }}</h2>
+    <p><b>Muallif:</b> {{ book.author }}</p>
+    <p><b>Nashr yili:</b> {{ book.published_year }}</p>
+    <p><b>Holati:</b> {% if book.is_read %}O'qilgan{% else %}O'qilmagan{% endif %}</p>
+    <p style="margin: 1rem 0;">{{ book.description }}</p>
+
+    <a href="{% url 'book_update' book.pk %}" class="btn btn-primary">Tahrirlash</a>
+    <a href="{% url 'book_delete' book.pk %}" class="btn btn-danger">O'chirish</a>
+    <a href="{% url 'book_list' %}" class="btn">Orqaga</a>
+</div>
+{% endblock %}

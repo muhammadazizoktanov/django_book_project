@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Kutubxona{% endblock %}</title>
+    <!-- Static CSS faylni ulash -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <h2><a href="{% url 'book_list' %}">📚 Mening Kutubxonam</a></h2>
+        <div>
+            {% if user.is_authenticated %}
+                <span>Salom, <b>{{ user.username }}</b></span>
+                <a href="{% url 'book_create' %}">+ Yangi kitob</a>
+                <a href="{% url 'logout' %}">Chiqish</a>
+            {% else %}
+                <a href="{% url 'login' %}">Kirish</a>
+                <a href="{% url 'register' %}">Ro'yxatdan o'tish</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>
